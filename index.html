@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1a">
+    <title>Neno Quiz AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">🎓 Neno Quiz AI</div>
+
+        <button class="nav active" id="navAnswer">
+            🧠 AI Answer
+        </button>
+
+        <button class="nav" id="navGame">
+            🎮 Screen Assistant
+        </button>
+
+        <div class="side-status">
+            <span id="aiStatusDot">●</span>
+            <span id="aiStatus">กำลังตรวจสอบ AI...</span>
+        </div>
+    </aside>
+
+    <main class="main">
+        <section id="answerMode">
+            <div class="heading">
+                <div>
+                    <h1>AI Answer</h1>
+                    <p>ส่งโจทย์ให้ Neno Quiz AI ช่วยวิเคราะห์และอธิบาย</p>
+                </div>
+                <span class="tag">GEMINI AI</span>
+            </div>
+
+            <div class="panel">
+                <label for="question">โจทย์ของคุณ</label>
+                <textarea id="question" placeholder="พิมพ์คำถามที่ต้องการวิเคราะห์..."></textarea>
+
+                <label for="imageInput">ภาพโจทย์</label>
+                <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+
+                <button class="primary" id="answerButton">
+                    วิเคราะห์คำตอบ
+                </button>
+
+                <div id="answerResult" class="result">คำตอบจะแสดงที่นี่</div>
+            </div>
+        </section>
+
+        <section id="gameMode" hidden>
+            <div class="heading">
+                <div>
+                    <h1>Screen Assistant</h1>
+                    <p>แชร์หน้าจอเพื่อให้ AI อ่านและวิเคราะห์โจทย์</p>
+                </div>
+                <span class="tag">AUTO ANALYZER</span>
+            </div>
+
+            <div class="panel">
+                <h2>🎮 เชื่อมต่อหน้าจอเกม</h2>
+                <p class="muted">
+                    เปิดเกมหรือหน้าข้อสอบ แล้วอนุญาตให้ Neno Quiz AI แชร์หน้าจอ
+                </p>
+
+                <div class="actions">
+                    <button class="primary" id="connectButton">
+                        🖥️ แชร์หน้าจอ
+                    </button>
+                    <button class="secondary" id="disconnectButton">
+                        หยุดแชร์
+                    </button>
+                </div>
+
+                <div id="connectionStatus" class="status">
+                    ยังไม่ได้แชร์หน้าจอ
+                </div>
+
+                <video id="screenVideo" autoplay muted playsinline hidden></video>
+                <canvas id="screenCanvas" hidden></canvas>
+            </div>
+
+            <div class="panel">
+                <div class="row-between">
+                    <h2>🤖 AI Question Assistant</h2>
+                    <span id="scanStatus" class="tag">รอภาพ</span>
+                </div>
+
+                <p class="muted">
+                    ระบบตรวจภาพและวิเคราะห์โจทย์เมื่อพบการเปลี่ยนแปลง
+                </p>
+
+                <button class="secondary" id="scanButton" disabled>
+                    วิเคราะห์ภาพตอนนี้
+                </button>
+
+                <div id="gameResult" class="result">
+                    รอรับภาพหน้าจอ...
+                </div>
+            </div>
+
+            <div class="notice">
+                <strong>หมายเหตุ</strong>
+                <p>
+                    AI ช่วยอ่านและแนะนำคำตอบเพื่อการเรียนรู้
+                    ควรตรวจสอบคำตอบก่อนนำไปใช้
+                </p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
