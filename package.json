@@ -1,0 +1,20 @@
+{
+  "name": "neno-quiz-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "desktop.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "desktop": "electron ."
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "dotenv": "^16.4.7",
+    "electron": "^45.8.2",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^6.49.0"
+  }
+}
